@@ -15,6 +15,26 @@ I think this needs to be cleaned up a lot.  I am not 100% sure how yet but its n
 This would also be breaking changes and hence a 3.x
 
 
+Straw man interface
 
+```
+public interface DataLoader<K, V> {
+    CompletableFuture<V> load(K key);
+
+    Optional<CompletableFuture<V>> getIfPresent(K key);
+
+    Optional<CompletableFuture<V>> getIfCompleted(K key);
+
+    CompletableFuture<V> load(K key, Object keyContext);
+
+    CompletableFuture<List<V>> loadMany(List<K> keys);
+
+    CompletableFuture<List<V>> loadMany(List<K> keys, List<Object> keyContexts);
+
+    DispatchResult<V> dispatch();
+
+    List<V> dispatchAndJoin();
+}
+```
 
 
